@@ -139,7 +139,7 @@
 
     .brand-logo {
       width: 78%;
-      max-height: 19.5dvh;
+      max-height: 19dvh;
       object-fit: contain;
       filter:
         drop-shadow(0 0 6px rgba(255, 255, 255, 0.96))
@@ -165,7 +165,7 @@
       font-weight: 700;
     }
 
-    /* CINTA MARQUESINA GUÍA (De izquierda a derecha) */
+    /* CINTA MARQUESINA GUÍA (De derecha a izquierda y más lenta) */
     .guide-ticker {
       position: relative;
       z-index: 5;
@@ -182,17 +182,16 @@
     .ticker-track {
       display: inline-block;
       padding-left: 100%;
-      animation: marqueeLeftToRight 14s linear infinite;
+      animation: marqueeRightToLeft 24s linear infinite;
       font-size: clamp(11px, 1.48dvh, 14px);
       font-weight: 800;
       color: #fef08a;
       letter-spacing: 0.3px;
     }
 
-    /* Animación desplazándose de izquierda a derecha */
-    @keyframes marqueeLeftToRight {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(0%); }
+    @keyframes marqueeRightToLeft {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-100%); }
     }
 
     /* ZONA CENTRAL: Botonera Simplificada y Jerarquizada */
@@ -202,15 +201,20 @@
       flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: space-evenly;
+      padding: 0.8dvh 5%;
+    }
+
+    .menu-stack {
+      display: flex;
+      flex-direction: column;
       gap: 1.15dvh;
-      padding: 0.6dvh 5%;
     }
 
     .menu-btn {
       position: relative;
       width: 100%;
-      padding: 1.3dvh 4%;
+      padding: 1.25dvh 4%;
       border-radius: 16px;
       border: 2px solid rgba(255, 255, 255, 0.3);
       background: var(--glass-bg);
@@ -243,8 +247,8 @@
     }
 
     .btn-badge-icon {
-      width: 4.5dvh;
-      height: 4.5dvh;
+      width: 4.4dvh;
+      height: 4.4dvh;
       min-width: 34px;
       min-height: 34px;
       border-radius: 12px;
@@ -294,10 +298,10 @@
     .pill-orange { background: var(--neon-orange); color: #ffffff; }
     .pill-cyan { background: var(--neon-cyan); color: #090d16; }
 
-    /* BOTÓN PROTAGONISTA: CARRITO Y ENVIAR PEDIDO (Más grande y con valor gigante) */
+    /* BOTÓN PROTAGONISTA: CARRITO Y ENVIAR PEDIDO */
     .btn-cart-hero {
       width: 100%;
-      padding: 1.75dvh 4.2%;
+      padding: 1.65dvh 4.2%;
       border-radius: 20px;
       border: 3px solid #a3ff12;
       background: linear-gradient(135deg, #16a34a 0%, #14532d 100%);
@@ -357,26 +361,36 @@
       animation: pulseTouch 1.4s infinite ease-in-out;
     }
 
-    /* BOTÓN SECUNDARIO DISCRETO: Consulta WhatsApp */
-    .btn-directo-mini {
-      align-self: center;
-      padding: 0.7dvh 4.5%;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      background: rgba(15, 23, 42, 0.65);
-      color: #cbd5e1;
-      font-size: clamp(10.5px, 1.32dvh, 12.5px);
-      font-weight: 600;
-      text-decoration: none;
-      display: inline-flex;
+    /* BOTÓN SECUNDARIO EQUILIBRADO: Consulta directa WhatsApp */
+    .direct-contact-wrapper {
+      display: flex;
       align-items: center;
-      gap: 6px;
-      backdrop-filter: blur(6px);
-      transition: background 0.15s ease;
+      justify-content: center;
+      padding: 0.4dvh 0;
     }
 
-    .btn-directo-mini:active {
-      background: rgba(30, 41, 59, 0.9);
+    .btn-directo-mid {
+      width: 82%;
+      padding: 1.05dvh 4%;
+      border-radius: 14px;
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
+      background: rgba(15, 23, 42, 0.78);
+      color: #f1f5f9;
+      font-size: clamp(12px, 1.55dvh, 14.5px);
+      font-weight: 700;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-directo-mid:active {
+      transform: scale(0.97);
+      background: rgba(30, 41, 59, 0.92);
     }
 
     .touch-hand {
@@ -773,7 +787,7 @@
     <video class="bg-video" id="bgVideo" autoplay muted loop playsinline></video>
     <div class="bg-overlay"></div>
 
-    <!-- Botón de audio ON/OFF corregido -->
+    <!-- Botón de audio ON/OFF -->
     <button class="audio-toggle" id="audioToggle" title="Activar o silenciar sonido">🔊</button>
 
     <!-- ENCABEZADO: titulo.png con resplandor claro -->
@@ -791,7 +805,7 @@
       </div>
     </header>
 
-    <!-- MARQUESINA INSTRUCTIVA DE IZQUIERDA A DERECHA -->
+    <!-- MARQUESINA INSTRUCTIVA DE DERECHA A IZQUIERDA (PAUSADA) -->
     <div class="guide-ticker">
       <div class="ticker-track">
         🛒 Carga en el carrito de compra todos los turcos que necesites en los botones y luego presiona ENVIAR PEDIDO ⚜️
@@ -801,74 +815,79 @@
     <!-- BOTONERA CENTRAL (Zero Scroll) -->
     <section class="buttons-zone">
 
-      <!-- BOTÓN 1: Turcos de Unidad -->
-      <button class="menu-btn btn-unidad" onclick="openModal('modalUnidades')">
-        <div class="btn-left">
-          <div class="btn-badge-icon">⚜️</div>
-          <div class="btn-text-group">
-            <span class="btn-title">TURCOS DE UNIDAD</span>
-            <span class="btn-sub">Golondrinas · Lobatos · Guías y Scouts · Tropa · Compañía · Avanzada · Clan</span>
-            <span class="price-pill pill-green">$1.000 c/u · Agregar al carrito</span>
+      <div class="menu-stack">
+        <!-- BOTÓN 1: Turcos de Unidad -->
+        <button class="menu-btn btn-unidad" onclick="openModal('modalUnidades')">
+          <div class="btn-left">
+            <div class="btn-badge-icon">⚜️</div>
+            <div class="btn-text-group">
+              <span class="btn-title">TURCOS DE UNIDAD</span>
+              <span class="btn-sub">Golondrinas · Lobatos · Guías y Scouts · Tropa · Compañía · Avanzada · Clan</span>
+              <span class="price-pill pill-green">$1.000 c/u · Agregar al carrito</span>
+            </div>
           </div>
-        </div>
-        <div class="touch-hand" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg>
-        </div>
-      </button>
-
-      <!-- BOTÓN 2: Ofertas Limitadas -->
-      <button class="menu-btn btn-ofertas" onclick="openModal('modalOfertas')">
-        <div class="btn-left">
-          <div class="btn-badge-icon">🔥</div>
-          <div class="btn-text-group">
-            <span class="btn-title">OFERTAS LIMITADAS</span>
-            <span class="btn-sub">Minecraft · Batman · Linterna Verde · Spider-Man · BTS</span>
-            <span class="price-pill pill-orange">$1.000 c/u · ¡Stock del Día!</span>
+          <div class="touch-hand" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg>
           </div>
-        </div>
-        <div class="touch-hand" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg>
-        </div>
-      </button>
+        </button>
 
-      <!-- BOTÓN 3: Diseño Especial a Pedido -->
-      <button class="menu-btn btn-especial" onclick="openModal('modalEspecial')">
-        <div class="btn-left">
-          <div class="btn-badge-icon">🎨</div>
-          <div class="btn-text-group">
-            <span class="btn-title">TURCO ESPECIAL A PEDIDO</span>
-            <span class="btn-sub">Tu personaje, tótem, cargo (ej. Pakua) o insignia</span>
-            <span class="price-pill pill-cyan">2 a 4 colores · Desde $2.000</span>
+        <!-- BOTÓN 2: Ofertas Limitadas -->
+        <button class="menu-btn btn-ofertas" onclick="openModal('modalOfertas')">
+          <div class="btn-left">
+            <div class="btn-badge-icon">🔥</div>
+            <div class="btn-text-group">
+              <span class="btn-title">OFERTAS LIMITADAS</span>
+              <span class="btn-sub">Minecraft · Batman · Linterna Verde · Spider-Man · BTS</span>
+              <span class="price-pill pill-orange">$1.000 c/u · ¡Stock del Día!</span>
+            </div>
           </div>
-        </div>
-        <div class="touch-hand" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg>
-        </div>
-      </button>
+          <div class="touch-hand" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg>
+          </div>
+        </button>
 
-      <!-- BOTÓN 4 PROTAGONISTA: CARRITO DE COMPRA Y ENVÍO -->
-      <button class="btn-cart-hero" onclick="openModal('modalPedido')">
-        <div class="hero-left">
-          <span class="hero-top-label">🛒 TOTAL EN CARRITO</span>
-          <span class="hero-big-total" id="cartHeroAmount">$0</span>
-          <span class="hero-sub-count" id="cartHeroCount">0 turcos cargados</span>
-        </div>
-        <div class="hero-right-cta">
-          <span>ENVIAR PEDIDO</span>
-          <span>➤</span>
-        </div>
-      </button>
+        <!-- BOTÓN 3: Diseño Especial a Pedido -->
+        <button class="menu-btn btn-especial" onclick="openModal('modalEspecial')">
+          <div class="btn-left">
+            <div class="btn-badge-icon">🎨</div>
+            <div class="btn-text-group">
+              <span class="btn-title">TURCO ESPECIAL A PEDIDO</span>
+              <span class="btn-sub">Tu personaje, tótem, cargo (ej. Pakua) o insignia</span>
+              <span class="price-pill pill-cyan">2 a 4 colores · Desde $2.000</span>
+            </div>
+          </div>
+          <div class="touch-hand" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg>
+          </div>
+        </button>
 
-      <!-- BOTÓN 5 DISCRETO: Consulta directa WhatsApp -->
-      <a
-        class="btn-directo-mini"
-        href="https://wa.me/56991081769?text=Hola%2C%20tengo%20una%20consulta%20sobre%20los%20turcos%20de%20Turcoman%C3%ADa%203D."
-        target="_blank"
-        rel="noopener noreferrer"
-        onclick="playRandomSound()"
-      >
-        <span>💬 ¿Tienes dudas? Consulta aquí por WhatsApp</span>
-      </a>
+        <!-- BOTÓN 4 PROTAGONISTA: CARRITO DE COMPRA Y ENVÍO -->
+        <button class="btn-cart-hero" onclick="openModal('modalPedido')">
+          <div class="hero-left">
+            <span class="hero-top-label">🛒 TOTAL EN CARRITO</span>
+            <span class="hero-big-total" id="cartHeroAmount">$0</span>
+            <span class="hero-sub-count" id="cartHeroCount">0 turcos cargados</span>
+          </div>
+          <div class="hero-right-cta">
+            <span>ENVIAR PEDIDO</span>
+            <span>➤</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- BOTÓN 5: Consulta directa WhatsApp (Separado y equilibrado en el espacio inferior) -->
+      <div class="direct-contact-wrapper">
+        <a
+          class="btn-directo-mid"
+          href="https://wa.me/56991081769?text=Hola%2C%20tengo%20una%20consulta%20sobre%20los%20turcos%20de%20Turcoman%C3%ADa%203D."
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="playRandomSound()"
+        >
+          <span>💬</span>
+          <span>¿Dudas o consultas? Escríbenos por WhatsApp</span>
+        </a>
+      </div>
 
     </section>
 
@@ -1286,7 +1305,6 @@
       const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
       const totalAmount = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
 
-      // Actualiza el botón protagonista con valor grande
       document.getElementById('cartHeroAmount').textContent = `$${totalAmount.toLocaleString('es-CL')}`;
       document.getElementById('cartHeroCount').textContent =
         totalItems === 1 ? '1 turco cargado en carrito' : `${totalItems} turcos cargados en carrito`;
