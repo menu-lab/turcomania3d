@@ -13,10 +13,9 @@
       --neon-green: #a3ff12;
       --neon-cyan: #00f0ff;
       --neon-orange: #ff7b00;
-      --neon-purple: #a855f7;
       --scout-blue: #102a63;
       --scout-gold: #fbbf24;
-      --glass-bg: rgba(15, 23, 42, 0.78);
+      --glass-bg: rgba(15, 23, 42, 0.80);
     }
 
     * {
@@ -39,7 +38,6 @@
       justify-content: center;
     }
 
-    /* Fondo ambiental en escritorio */
     .desktop-backdrop {
       position: fixed;
       inset: 0;
@@ -72,7 +70,6 @@
       }
     }
 
-    /* Video de fondo dinámico */
     .bg-video {
       position: absolute;
       inset: 0;
@@ -80,10 +77,9 @@
       height: 100%;
       object-fit: cover;
       z-index: 1;
-      filter: brightness(0.88);
+      filter: brightness(0.86);
     }
 
-    /* Capa de viñeta sutil para legibilidad */
     .bg-overlay {
       position: absolute;
       inset: 0;
@@ -91,33 +87,38 @@
       background: linear-gradient(
         180deg,
         rgba(9, 13, 22, 0.42) 0%,
-        rgba(9, 13, 22, 0.25) 45%,
-        rgba(9, 13, 22, 0.72) 100%
+        rgba(9, 13, 22, 0.28) 45%,
+        rgba(9, 13, 22, 0.78) 100%
       );
       pointer-events: none;
     }
 
-    /* Control de sonido discreto */
+    /* Botón de sonido ON/OFF */
     .audio-toggle {
       position: absolute;
       top: 1.3dvh;
       right: 1.3dvh;
-      z-index: 15;
-      width: 4.2dvh;
-      height: 4.2dvh;
-      min-width: 32px;
-      min-height: 32px;
+      z-index: 20;
+      width: 4.4dvh;
+      height: 4.4dvh;
+      min-width: 34px;
+      min-height: 34px;
       border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
-      background: rgba(15, 23, 42, 0.75);
+      border: 2px solid rgba(255, 255, 255, 0.55);
+      background: rgba(15, 23, 42, 0.85);
       color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       backdrop-filter: blur(6px);
-      font-size: clamp(13px, 1.9dvh, 17px);
-      transition: transform 0.15s ease;
+      font-size: clamp(14px, 2dvh, 18px);
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .audio-toggle.muted {
+      border-color: #ef4444;
+      background: rgba(127, 29, 29, 0.85);
     }
 
     .audio-toggle:active {
@@ -128,7 +129,7 @@
     .header-zone {
       position: relative;
       z-index: 5;
-      padding: 1.8dvh 4% 0.4dvh;
+      padding: 1.5dvh 4% 0.2dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -137,14 +138,13 @@
     }
 
     .brand-logo {
-      width: 82%;
-      max-height: 22dvh;
+      width: 78%;
+      max-height: 19.5dvh;
       object-fit: contain;
       filter:
         drop-shadow(0 0 6px rgba(255, 255, 255, 0.96))
         drop-shadow(0 0 15px rgba(255, 255, 255, 0.78))
         drop-shadow(0 0 24px rgba(0, 240, 255, 0.48));
-      transition: transform 0.3s ease;
     }
 
     .fallback-title {
@@ -155,19 +155,47 @@
     }
 
     .fallback-title h1 {
-      font-size: clamp(24px, 4dvh, 34px);
+      font-size: clamp(22px, 3.8dvh, 32px);
       font-weight: 900;
-      letter-spacing: 1px;
       color: var(--neon-green);
     }
 
     .fallback-title p {
-      font-size: clamp(13px, 1.8dvh, 16px);
+      font-size: clamp(12px, 1.7dvh, 15px);
       font-weight: 700;
-      color: #ffffff;
     }
 
-    /* ZONA CENTRAL: Botonera Interactiva (Zero Scroll) */
+    /* CINTA MARQUESINA GUÍA (De izquierda a derecha) */
+    .guide-ticker {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      background: rgba(16, 42, 99, 0.88);
+      border-top: 1px solid rgba(251, 191, 36, 0.5);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.5);
+      padding: 0.65dvh 0;
+      overflow: hidden;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ticker-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marqueeLeftToRight 14s linear infinite;
+      font-size: clamp(11px, 1.48dvh, 14px);
+      font-weight: 800;
+      color: #fef08a;
+      letter-spacing: 0.3px;
+    }
+
+    /* Animación desplazándose de izquierda a derecha */
+    @keyframes marqueeLeftToRight {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(0%); }
+    }
+
+    /* ZONA CENTRAL: Botonera Simplificada y Jerarquizada */
     .buttons-zone {
       position: relative;
       z-index: 5;
@@ -175,16 +203,16 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 1.2dvh;
-      padding: 0.4dvh 5.5%;
+      gap: 1.15dvh;
+      padding: 0.6dvh 5%;
     }
 
     .menu-btn {
       position: relative;
       width: 100%;
-      padding: 1.35dvh 4.2%;
+      padding: 1.3dvh 4%;
       border-radius: 16px;
-      border: 2px solid rgba(255, 255, 255, 0.32);
+      border: 2px solid rgba(255, 255, 255, 0.3);
       background: var(--glass-bg);
       backdrop-filter: blur(10px);
       color: #ffffff;
@@ -194,40 +222,17 @@
       text-align: left;
       text-decoration: none;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.42);
-      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42);
+      transition: transform 0.15s ease;
     }
 
     .menu-btn:active {
       transform: scale(0.97);
     }
 
-    .btn-unidad {
-      border-color: rgba(163, 255, 18, 0.65);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 0 14px rgba(163, 255, 18, 0.12);
-    }
-
-    .btn-ofertas {
-      border-color: rgba(255, 123, 0, 0.8);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 0 16px rgba(255, 123, 0, 0.18);
-    }
-
-    .btn-especial {
-      border-color: rgba(0, 240, 255, 0.7);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 0 14px rgba(0, 240, 255, 0.15);
-    }
-
-    .btn-whatsapp {
-      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
-      border-color: #86efac;
-      box-shadow: 0 8px 22px rgba(22, 163, 74, 0.45);
-    }
-
-    .btn-directo {
-      border-color: rgba(168, 85, 247, 0.8);
-      background: rgba(30, 27, 75, 0.82);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), inset 0 0 14px rgba(168, 85, 247, 0.2);
-    }
+    .btn-unidad { border-color: rgba(163, 255, 18, 0.65); }
+    .btn-ofertas { border-color: rgba(255, 123, 0, 0.78); }
+    .btn-especial { border-color: rgba(0, 240, 255, 0.68); }
 
     .btn-left {
       display: flex;
@@ -238,44 +243,41 @@
     }
 
     .btn-badge-icon {
-      width: 4.8dvh;
-      height: 4.8dvh;
-      min-width: 36px;
-      min-height: 36px;
-      border-radius: 13px;
+      width: 4.5dvh;
+      height: 4.5dvh;
+      min-width: 34px;
+      min-height: 34px;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: clamp(18px, 2.5dvh, 24px);
+      font-size: clamp(17px, 2.3dvh, 22px);
       flex-shrink: 0;
     }
 
-    .btn-unidad .btn-badge-icon { background: rgba(163, 255, 18, 0.2); border: 1px solid var(--neon-green); }
-    .btn-ofertas .btn-badge-icon { background: rgba(255, 123, 0, 0.22); border: 1px solid var(--neon-orange); }
-    .btn-especial .btn-badge-icon { background: rgba(0, 240, 255, 0.2); border: 1px solid var(--neon-cyan); }
-    .btn-whatsapp .btn-badge-icon { background: rgba(255, 255, 255, 0.2); border: 1px solid #ffffff; }
-    .btn-directo .btn-badge-icon { background: rgba(168, 85, 247, 0.25); border: 1px solid var(--neon-purple); }
+    .btn-unidad .btn-badge-icon { background: rgba(163, 255, 18, 0.18); border: 1px solid var(--neon-green); }
+    .btn-ofertas .btn-badge-icon { background: rgba(255, 123, 0, 0.2); border: 1px solid var(--neon-orange); }
+    .btn-especial .btn-badge-icon { background: rgba(0, 240, 255, 0.18); border: 1px solid var(--neon-cyan); }
 
     .btn-text-group {
       display: flex;
       flex-direction: column;
-      gap: 0.2dvh;
+      gap: 0.15dvh;
       min-width: 0;
     }
 
     .btn-title {
-      font-size: clamp(13px, 1.85dvh, 18px);
+      font-size: clamp(13px, 1.8dvh, 17px);
       font-weight: 800;
-      letter-spacing: 0.3px;
       line-height: 1.12;
       color: #ffffff;
     }
 
     .btn-sub {
-      font-size: clamp(10.5px, 1.38dvh, 13.5px);
+      font-size: clamp(10px, 1.32dvh, 13px);
       font-weight: 600;
-      color: #e2e8f0;
-      line-height: 1.18;
+      color: #cbd5e1;
+      line-height: 1.15;
     }
 
     .price-pill {
@@ -283,7 +285,7 @@
       padding: 1.5px 8px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: clamp(9.5px, 1.25dvh, 12.5px);
+      font-size: clamp(9.5px, 1.2dvh, 12px);
       margin-top: 2px;
       width: fit-content;
     }
@@ -291,29 +293,111 @@
     .pill-green { background: var(--neon-green); color: #090d16; }
     .pill-orange { background: var(--neon-orange); color: #ffffff; }
     .pill-cyan { background: var(--neon-cyan); color: #090d16; }
-    .pill-white { background: #ffffff; color: #15803d; }
-    .pill-purple { background: var(--neon-purple); color: #ffffff; }
 
-    /* Mano táctil pulsante */
+    /* BOTÓN PROTAGONISTA: CARRITO Y ENVIAR PEDIDO (Más grande y con valor gigante) */
+    .btn-cart-hero {
+      width: 100%;
+      padding: 1.75dvh 4.2%;
+      border-radius: 20px;
+      border: 3px solid #a3ff12;
+      background: linear-gradient(135deg, #16a34a 0%, #14532d 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(22, 163, 74, 0.6), 0 0 18px rgba(163, 255, 18, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-cart-hero:active {
+      transform: scale(0.97);
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+    }
+
+    .hero-top-label {
+      font-size: clamp(12px, 1.65dvh, 15px);
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #dcfce7;
+      letter-spacing: 0.4px;
+    }
+
+    .hero-big-total {
+      font-size: clamp(24px, 3.6dvh, 34px);
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+    }
+
+    .hero-sub-count {
+      font-size: clamp(10.5px, 1.35dvh, 13px);
+      font-weight: 700;
+      color: #bbf7d0;
+    }
+
+    .hero-right-cta {
+      background: #a3ff12;
+      color: #090d16;
+      padding: 1.1dvh 3.4%;
+      border-radius: 14px;
+      font-size: clamp(12.5px, 1.75dvh, 16px);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+      animation: pulseTouch 1.4s infinite ease-in-out;
+    }
+
+    /* BOTÓN SECUNDARIO DISCRETO: Consulta WhatsApp */
+    .btn-directo-mini {
+      align-self: center;
+      padding: 0.7dvh 4.5%;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 23, 42, 0.65);
+      color: #cbd5e1;
+      font-size: clamp(10.5px, 1.32dvh, 12.5px);
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(6px);
+      transition: background 0.15s ease;
+    }
+
+    .btn-directo-mini:active {
+      background: rgba(30, 41, 59, 0.9);
+    }
+
     .touch-hand {
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-left: 8px;
+      margin-left: 6px;
       flex-shrink: 0;
       animation: pulseTouch 1.4s infinite ease-in-out;
     }
 
     .touch-hand svg {
-      width: clamp(22px, 3dvh, 30px);
-      height: clamp(22px, 3dvh, 30px);
+      width: clamp(20px, 2.7dvh, 26px);
+      height: clamp(20px, 2.7dvh, 26px);
       fill: #ffffff;
-      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.65));
+      filter: drop-shadow(0 2px 5px rgba(0,0,0,0.65));
     }
 
     @keyframes pulseTouch {
-      0%, 100% { transform: scale(1) translateY(0); opacity: 0.9; }
-      50% { transform: scale(1.16) translateY(-3px); opacity: 1; }
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
     }
 
     /* ZONA INFERIOR: Footer Fijo Exclusivo Ubicación y Cómo Llegar */
@@ -323,7 +407,7 @@
       width: 100%;
       background: linear-gradient(90deg, #0b1d47 0%, #102a63 50%, #0b1d47 100%);
       border-top: 2.5px solid var(--scout-gold);
-      padding: 1.2dvh 4.5%;
+      padding: 1.15dvh 4.5%;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -335,10 +419,10 @@
     }
 
     .footer-pin {
-      width: 4.2dvh;
-      height: 4.2dvh;
-      min-width: 32px;
-      min-height: 32px;
+      width: 4dvh;
+      height: 4dvh;
+      min-width: 30px;
+      min-height: 30px;
       border-radius: 50%;
       background: var(--scout-gold);
       color: #102a63;
@@ -346,12 +430,6 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      animation: pinBounce 2s infinite ease-in-out;
-    }
-
-    @keyframes pinBounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-3px); }
     }
 
     .footer-info {
@@ -361,15 +439,14 @@
 
     .footer-info strong {
       display: block;
-      font-size: clamp(10.5px, 1.42dvh, 13.5px);
+      font-size: clamp(10.5px, 1.4dvh, 13.5px);
       color: var(--scout-gold);
       text-transform: uppercase;
-      letter-spacing: 0.4px;
     }
 
     .footer-info span {
       display: block;
-      font-size: clamp(10px, 1.32dvh, 12.5px);
+      font-size: clamp(10px, 1.3dvh, 12.5px);
       color: #f8fafc;
       line-height: 1.2;
     }
@@ -390,7 +467,7 @@
       position: absolute;
       inset: 0;
       z-index: 30;
-      background: rgba(9, 13, 22, 0.85);
+      background: rgba(9, 13, 22, 0.88);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -410,20 +487,20 @@
 
     .modal-card {
       width: 100%;
-      max-height: 86dvh;
+      max-height: 88dvh;
       background: #131c31;
       border: 2px solid rgba(255, 255, 255, 0.25);
       border-radius: 22px;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
       color: #ffffff;
     }
 
     .modal-header {
-      padding: 14px 16px;
-      background: rgba(15, 23, 42, 0.9);
+      padding: 13px 16px;
+      background: rgba(15, 23, 42, 0.95);
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
       display: flex;
       align-items: center;
@@ -533,7 +610,6 @@
       white-space: nowrap;
     }
 
-    /* Formulario Especial y WhatsApp */
     .form-group {
       display: flex;
       flex-direction: column;
@@ -574,26 +650,15 @@
       background: rgba(255, 255, 255, 0.05);
       text-align: center;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .color-opt.selected {
       border-color: var(--neon-cyan);
       background: rgba(0, 240, 255, 0.18);
-      box-shadow: 0 0 12px rgba(0, 240, 255, 0.3);
     }
 
-    .color-opt strong {
-      display: block;
-      font-size: 13px;
-      color: #ffffff;
-    }
-
-    .color-opt span {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--neon-cyan);
-    }
+    .color-opt strong { display: block; font-size: 13px; }
+    .color-opt span { font-size: 12px; font-weight: 800; color: var(--neon-cyan); }
 
     .modal-footer {
       padding: 12px 16px;
@@ -627,6 +692,23 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+    }
+
+    .confirm-actions {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 10px;
+    }
+
+    .btn-back {
+      padding: 12px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .cart-summary-box {
@@ -685,16 +767,16 @@
 
   <main class="app-frame" id="appFrame">
     <!-- Toast de confirmación rápida -->
-    <div class="toast" id="toastMsg">¡Agregado al pedido!</div>
+    <div class="toast" id="toastMsg">¡Agregado al carrito!</div>
 
-    <!-- Video de fondo autodetectable (video1.mp4, video2.mp4, ...) -->
+    <!-- Video de fondo autodetectable -->
     <video class="bg-video" id="bgVideo" autoplay muted loop playsinline></video>
     <div class="bg-overlay"></div>
 
-    <!-- Botón de audio -->
+    <!-- Botón de audio ON/OFF corregido -->
     <button class="audio-toggle" id="audioToggle" title="Activar o silenciar sonido">🔊</button>
 
-    <!-- ENCABEZADO: titulo.png transparente con resplandor claro -->
+    <!-- ENCABEZADO: titulo.png con resplandor claro -->
     <header class="header-zone">
       <img
         src="titulo.png"
@@ -709,6 +791,13 @@
       </div>
     </header>
 
+    <!-- MARQUESINA INSTRUCTIVA DE IZQUIERDA A DERECHA -->
+    <div class="guide-ticker">
+      <div class="ticker-track">
+        🛒 Carga en el carrito de compra todos los turcos que necesites en los botones y luego presiona ENVIAR PEDIDO ⚜️
+      </div>
+    </div>
+
     <!-- BOTONERA CENTRAL (Zero Scroll) -->
     <section class="buttons-zone">
 
@@ -719,7 +808,7 @@
           <div class="btn-text-group">
             <span class="btn-title">TURCOS DE UNIDAD</span>
             <span class="btn-sub">Golondrinas · Lobatos · Guías y Scouts · Tropa · Compañía · Avanzada · Clan</span>
-            <span class="price-pill pill-green">$1.000 c/u · Stock Permanente</span>
+            <span class="price-pill pill-green">$1.000 c/u · Agregar al carrito</span>
           </div>
         </div>
         <div class="touch-hand" aria-hidden="true">
@@ -757,40 +846,28 @@
         </div>
       </button>
 
-      <!-- BOTÓN 4: Mi Pedido / Enviar a WhatsApp -->
-      <button class="menu-btn btn-whatsapp" onclick="openModal('modalPedido')">
-        <div class="btn-left">
-          <div class="btn-badge-icon">🛒</div>
-          <div class="btn-text-group">
-            <span class="btn-title" id="cartBtnTitle">MI PEDIDO (0) · ENVIAR</span>
-            <span class="btn-sub" id="cartBtnSub">Revisa tu lista y envía tu pedido armado</span>
-            <span class="price-pill pill-white" id="cartBtnTotal">Total: $0</span>
-          </div>
+      <!-- BOTÓN 4 PROTAGONISTA: CARRITO DE COMPRA Y ENVÍO -->
+      <button class="btn-cart-hero" onclick="openModal('modalPedido')">
+        <div class="hero-left">
+          <span class="hero-top-label">🛒 TOTAL EN CARRITO</span>
+          <span class="hero-big-total" id="cartHeroAmount">$0</span>
+          <span class="hero-sub-count" id="cartHeroCount">0 turcos cargados</span>
         </div>
-        <div class="touch-hand" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg>
+        <div class="hero-right-cta">
+          <span>ENVIAR PEDIDO</span>
+          <span>➤</span>
         </div>
       </button>
 
-      <!-- BOTÓN 5: Contacto Directo WhatsApp -->
+      <!-- BOTÓN 5 DISCRETO: Consulta directa WhatsApp -->
       <a
-        class="menu-btn btn-directo"
-        href="https://wa.me/56991081769?text=Hola%2C%20vengo%20desde%20Turcoman%C3%ADa%203D%20y%20tengo%20una%20consulta%20sobre%20los%20turcos%20para%20pa%C3%B1ol%C3%ADn."
+        class="btn-directo-mini"
+        href="https://wa.me/56991081769?text=Hola%2C%20tengo%20una%20consulta%20sobre%20los%20turcos%20de%20Turcoman%C3%ADa%203D."
         target="_blank"
         rel="noopener noreferrer"
         onclick="playRandomSound()"
       >
-        <div class="btn-left">
-          <div class="btn-badge-icon">💬</div>
-          <div class="btn-text-group">
-            <span class="btn-title">CONTACTO DIRECTO</span>
-            <span class="btn-sub">¿Tienes dudas o consultas? Escríbenos directo al WhatsApp</span>
-            <span class="price-pill pill-purple">Chat Rápido · +56 9 9108 1769</span>
-          </div>
-        </div>
-        <div class="touch-hand" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg>
-        </div>
+        <span>💬 ¿Tienes dudas? Consulta aquí por WhatsApp</span>
       </a>
 
     </section>
@@ -880,16 +957,16 @@
           </div>
         </div>
         <div class="modal-footer">
-          <button class="action-primary" onclick="addSpecialToCart()">+ Agregar Diseño Especial al Pedido</button>
+          <button class="action-primary" onclick="addSpecialToCart()">+ Cargar al Carrito</button>
         </div>
       </div>
     </div>
 
-    <!-- MODAL 4: RESUMEN Y ENVÍO A WHATSAPP -->
+    <!-- MODAL 4: CARRITO DE COMPRA Y DATOS DEL COMPRADOR -->
     <div class="modal-backdrop" id="modalPedido">
       <div class="modal-card">
         <div class="modal-header">
-          <h2>📲 Resumen y Envío por WhatsApp</h2>
+          <h2>🛒 Tu Carrito de Compra</h2>
           <button class="modal-close" onclick="closeModal('modalPedido')">✕</button>
         </div>
         <div class="modal-body">
@@ -925,15 +1002,36 @@
             </select>
             <input type="text" id="otherGroupInput" class="form-control" style="display:none; margin-top:6px;" placeholder="Escribe el nombre de tu Grupo Scout" />
           </div>
+        </div>
+        <div class="modal-footer">
+          <button class="action-wa" onclick="openConfirmModal()">
+            Revisar y Enviar Pedido ➤
+          </button>
+        </div>
+      </div>
+    </div>
 
-          <p style="font-size:11.5px; color:#fbbf24; line-height:1.3;">
-            📍 <strong>Retiro:</strong> Sábados de 10:00 a 13:30 hrs en Colegio Santa María de la Cordillera (si eres de otro grupo, coordinamos punto de encuentro por WhatsApp).
+    <!-- MODAL 5: CONFIRMACIÓN FINAL ANTES DE WHATSAPP -->
+    <div class="modal-backdrop" id="modalConfirmacion">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>⚠️ Confirma tu Pedido</h2>
+          <button class="modal-close" onclick="closeModal('modalConfirmacion')">✕</button>
+        </div>
+        <div class="modal-body">
+          <p style="font-size: 13.5px; color: #e2e8f0; font-weight: 600;">
+            Esto es lo que estás pidiendo. Revisa que esté todo correcto antes de enviarlo:
+          </p>
+          <div class="cart-summary-box" id="confirmSummaryContent" style="border: 1px solid #a3ff12;"></div>
+          <p style="font-size: 13px; color: #fbbf24; font-weight: 700; text-align: center; margin-top: 4px;">
+            ¿Estás seguro de enviar este pedido?
           </p>
         </div>
         <div class="modal-footer">
-          <button class="action-wa" onclick="sendWhatsAppOrder()">
-            Enviar Pedido al WhatsApp
-          </button>
+          <div class="confirm-actions">
+            <button class="btn-back" onclick="backToEditOrder()">↩ Volver</button>
+            <button class="action-wa" onclick="sendWhatsAppOrder()">✅ Sí, Enviar</button>
+          </div>
         </div>
       </div>
     </div>
@@ -942,11 +1040,12 @@
 
   <script>
     // =========================================================
-    // 1. DETECCIÓN AUTOMÁTICA DE VIDEOS Y SONIDOS EN GITHUB
+    // 1. DETECCIÓN AUTOMÁTICA DE VIDEOS Y SONIDOS (CON APAGADO REAL)
     // =========================================================
     const detectedVideos = [];
     const detectedSounds = [];
     let soundMuted = false;
+    let currentAudio = null;
 
     async function scanSequentialAssets(prefix, ext, targetArray, maxCheck = 15) {
       for (let i = 1; i <= maxCheck; i++) {
@@ -982,18 +1081,37 @@
       }
     }
 
+    function stopCurrentSound() {
+      if (currentAudio) {
+        currentAudio.pause();
+        currentAudio.currentTime = 0;
+        currentAudio = null;
+      }
+    }
+
     function playRandomSound() {
       if (soundMuted || detectedSounds.length === 0) return;
+      stopCurrentSound();
       const chosenSound = detectedSounds[Math.floor(Math.random() * detectedSounds.length)];
-      const audio = new Audio(chosenSound);
-      audio.volume = 0.65;
-      audio.play().catch(() => {});
+      currentAudio = new Audio(chosenSound);
+      currentAudio.volume = 0.65;
+      currentAudio.play().catch(() => {});
     }
 
     document.getElementById('audioToggle').addEventListener('click', () => {
       soundMuted = !soundMuted;
-      document.getElementById('audioToggle').textContent = soundMuted ? '🔇' : '🔊';
-      if (!soundMuted) playRandomSound();
+      const btn = document.getElementById('audioToggle');
+      if (soundMuted) {
+        stopCurrentSound();
+        btn.textContent = '🔇';
+        btn.classList.add('muted');
+        showToast('Sonido apagado');
+      } else {
+        btn.textContent = '🔊';
+        btn.classList.remove('muted');
+        playRandomSound();
+        showToast('Sonido activado');
+      }
     });
 
     // =========================================================
@@ -1161,19 +1279,21 @@
       document.getElementById('espCantidad').value = '1';
       renderAll();
       closeModal('modalEspecial');
-      showToast('¡Diseño especial agregado!');
+      showToast('¡Diseño especial cargado al carrito!');
     }
 
     function renderCartSummary() {
       const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
       const totalAmount = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
 
-      document.getElementById('cartBtnTitle').textContent = `MI PEDIDO (${totalItems}) · ENVIAR`;
-      document.getElementById('cartBtnTotal').textContent = `Total: $${totalAmount.toLocaleString('es-CL')}`;
+      // Actualiza el botón protagonista con valor grande
+      document.getElementById('cartHeroAmount').textContent = `$${totalAmount.toLocaleString('es-CL')}`;
+      document.getElementById('cartHeroCount').textContent =
+        totalItems === 1 ? '1 turco cargado en carrito' : `${totalItems} turcos cargados en carrito`;
 
       const box = document.getElementById('cartItemsContainer');
       if (cart.length === 0) {
-        box.innerHTML = 'Tu pedido está vacío. Selecciona al menos un turco arriba.';
+        box.innerHTML = 'Tu carrito está vacío. Selecciona al menos un turco arriba.';
         return;
       }
 
@@ -1186,8 +1306,8 @@
           </span>
         </div>
       `).join('') + `
-        <div class="cart-line" style="margin-top:6px; font-weight:800; color:#a3ff12;">
-          <span>TOTAL A PAGAR (${totalItems} turcos)</span>
+        <div class="cart-line" style="margin-top:6px; font-weight:900; font-size:14px; color:#a3ff12;">
+          <span>TOTAL (${totalItems} turcos)</span>
           <span>$${totalAmount.toLocaleString('es-CL')}</span>
         </div>
       `;
@@ -1206,7 +1326,7 @@
     }
 
     // =========================================================
-    // 4. MODALES Y ENVÍO FORMATEADO A WHATSAPP (+56991081769)
+    // 4. MODALES, CONFIRMACIÓN Y ENVÍO A WHATSAPP (+56991081769)
     // =========================================================
     function openModal(id) {
       playRandomSound();
@@ -1225,10 +1345,10 @@
       otherInput.style.display = sel === 'OTRO' ? 'block' : 'none';
     }
 
-    function sendWhatsAppOrder() {
+    function openConfirmModal() {
       playRandomSound();
       if (cart.length === 0) {
-        alert('Agrega al menos un turco a tu pedido antes de enviarlo.');
+        alert('Agrega al menos un turco a tu carrito antes de continuar.');
         return;
       }
 
@@ -1240,7 +1360,7 @@
         : groupSel;
 
       if (!name) {
-        alert('Por favor ingresa tu nombre.');
+        alert('Por favor ingresa tu nombre y apellido.');
         return;
       }
       if (!group) {
@@ -1251,12 +1371,54 @@
       const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
       const totalAmount = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
 
-      let lines = cart.map(item =>
+      const itemsHtml = cart.map(item => `
+        <div class="cart-line">
+          <span><strong>${item.qty}x</strong> ${item.name}</span>
+          <span>$${(item.price * item.qty).toLocaleString('es-CL')}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('confirmSummaryContent').innerHTML = `
+        <div style="margin-bottom:8px; padding-bottom:6px; border-bottom:1px solid rgba(255,255,255,0.15);">
+          <div><strong>Scout:</strong> ${name}</div>
+          <div><strong>Unidad:</strong> ${unit}</div>
+          <div><strong>Grupo:</strong> ${group}</div>
+        </div>
+        ${itemsHtml}
+        <div class="cart-line" style="margin-top:8px; font-weight:900; font-size:15px; color:#a3ff12;">
+          <span>TOTAL A PAGAR (${totalItems} turcos)</span>
+          <span>$${totalAmount.toLocaleString('es-CL')}</span>
+        </div>
+      `;
+
+      document.getElementById('modalPedido').classList.remove('active');
+      document.getElementById('modalConfirmacion').classList.add('active');
+    }
+
+    function backToEditOrder() {
+      playRandomSound();
+      document.getElementById('modalConfirmacion').classList.remove('active');
+      document.getElementById('modalPedido').classList.add('active');
+    }
+
+    function sendWhatsAppOrder() {
+      playRandomSound();
+      const name = document.getElementById('buyerName').value.trim();
+      const unit = document.getElementById('buyerUnit').value;
+      const groupSel = document.getElementById('buyerGroup').value;
+      const group = groupSel === 'OTRO'
+        ? document.getElementById('otherGroupInput').value.trim()
+        : groupSel;
+
+      const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalAmount = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+
+      const lines = cart.map(item =>
         `• ${item.qty}x ${item.name} ($${(item.price * item.qty).toLocaleString('es-CL')})`
       ).join('\n');
 
       const message =
-`¡Hola! Quiero hacer un pedido en *Turcomanía 3D* ⚜️
+`¡Hola! Quiero confirmar mi pedido en *Turcomanía 3D* ⚜️
 
 *DATOS DEL SCOUT:*
 • *Nombre:* ${name}
