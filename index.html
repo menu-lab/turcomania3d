@@ -140,7 +140,6 @@
       width: 82%;
       max-height: 22dvh;
       object-fit: contain;
-      /* Doble halo luminoso para resaltar letras y bordes oscuros sobre fondos oscuros */
       filter:
         drop-shadow(0 0 6px rgba(255, 255, 255, 0.96))
         drop-shadow(0 0 15px rgba(255, 255, 255, 0.78))
@@ -168,7 +167,7 @@
       color: #ffffff;
     }
 
-    /* ZONA CENTRAL: Botonera Interactiva (5 botones equilibrados sin scroll) */
+    /* ZONA CENTRAL: Botonera Interactiva (Zero Scroll) */
     .buttons-zone {
       position: relative;
       z-index: 5;
@@ -295,7 +294,7 @@
     .pill-white { background: #ffffff; color: #15803d; }
     .pill-purple { background: var(--neon-purple); color: #ffffff; }
 
-    /* Mano táctil pulsante obligatoria */
+    /* Mano táctil pulsante */
     .touch-hand {
       display: flex;
       align-items: center;
@@ -719,7 +718,7 @@
           <div class="btn-badge-icon">⚜️</div>
           <div class="btn-text-group">
             <span class="btn-title">TURCOS DE UNIDAD</span>
-            <span class="btn-sub">Golondrinas, Lobatos, Guías y Scouts, Tropa, Avanzada, Clan</span>
+            <span class="btn-sub">Golondrinas · Lobatos · Tropa · Compañía · Avanzada · Clan</span>
             <span class="price-pill pill-green">$1.000 c/u · Stock Permanente</span>
           </div>
         </div>
@@ -907,9 +906,9 @@
             <label for="buyerUnit">Tu Unidad Scout *</label>
             <select id="buyerUnit" class="form-control">
               <option value="Golondrinas">Golondrinas</option>
-              <option value="Manada / Lobatos">Manada / Lobatos</option>
-              <option value="Compañía / Guías">Compañía / Guías</option>
-              <option value="Tropa / Scouts">Tropa / Scouts</option>
+              <option value="Lobatos">Lobatos</option>
+              <option value="Tropa">Tropa</option>
+              <option value="Compañía">Compañía</option>
               <option value="Avanzada">Avanzada</option>
               <option value="Clan">Clan</option>
               <option value="Dirigente / Guiadora">Dirigente / Guiadora</option>
@@ -997,16 +996,15 @@
     });
 
     // =========================================================
-    // 2. CATÁLOGO BASE Y OFERTAS LIMITADAS
+    // 2. CATÁLOGO BASE CON COLORES OFICIALES Y OFERTAS LIMITADAS
     // =========================================================
     const unidadesCatalog = [
-      { id: 'u_golondrinas', name: 'Golondrinas (Amarillo / Azul)', price: 1000 },
-      { id: 'u_lobatos', name: 'Lobatos / Manada (Amarillo / Gris)', price: 1000 },
-      { id: 'u_guias_negro', name: 'Guías y Scouts (Negro / Blanco)', price: 1000 },
-      { id: 'u_guias_verde', name: 'Guías y Scouts (Blanco / Verde)', price: 1000 },
-      { id: 'u_tropa', name: 'Tropa / Scouts', price: 1000 },
-      { id: 'u_avanzada', name: 'Avanzada', price: 1000 },
-      { id: 'u_clan', name: 'Clan', price: 1000 }
+      { id: 'u_golondrinas', name: 'Golondrinas (Blanco / Azul)', price: 1000 },
+      { id: 'u_lobatos', name: 'Lobatos (Amarillo / Gris)', price: 1000 },
+      { id: 'u_tropa', name: 'Tropa (Verde / Blanco)', price: 1000 },
+      { id: 'u_compania', name: 'Compañía (Azul / Blanco)', price: 1000 },
+      { id: 'u_avanzada', name: 'Avanzada (Blanco / Violeta)', price: 1000 },
+      { id: 'u_clan', name: 'Clan (Rojo / Blanco)', price: 1000 }
     ];
 
     const ofertasBase = [
